@@ -1,0 +1,50 @@
+ASTROSENSE CAREER SIGNATURE INTELLIGENCE
+WINDOWS INSTALLER BUILD GUIDE
+
+WHAT THIS PACKAGE CONTAINS
+- React/Vite desktop UI
+- Electron desktop shell
+- FastAPI scoring service
+- PyInstaller configuration for the Windows API sidecar
+- electron-builder NSIS installer configuration
+- GitHub Actions workflow for building on Windows
+
+IMPORTANT
+This ZIP is source + build configuration. It is NOT itself a compiled Windows installer.
+A native Windows build is required to produce the final .exe. The current execution
+workspace is Linux and cannot run the Windows packaging toolchain or retrieve Electron
+build dependencies.
+
+OPTION A — BUILD DIRECTLY ON WINDOWS
+1. Extract the ZIP on a Windows 10/11 x64 PC.
+2. Install Python 3.11 or newer: https://www.python.org/downloads/windows/
+3. Install Node.js 20 or newer: https://nodejs.org/
+4. Open the extracted project folder.
+5. Double-click build-windows.bat (or run it from Command Prompt).
+6. Wait for the build to finish.
+7. Find the installer in frontend\release\.
+
+OPTION B — BUILD WITH GITHUB ACTIONS
+1. Create a private GitHub repository and upload the extracted project files.
+2. Push the project to the repository's default branch.
+3. Open the repository's Actions tab.
+4. Select "Build ASTROSENSE Windows Installer".
+5. Click "Run workflow".
+6. When the workflow completes, download the artifact named
+   ASTROSENSE-Career-Intelligence-Windows-x64.
+7. The artifact contains the Windows NSIS installer .exe.
+
+INSTALLER FEATURES
+- Windows x64 NSIS setup wizard
+- User-level installation
+- Optional installation directory selection
+- Desktop shortcut and Start Menu shortcut
+- Local FastAPI service starts with the desktop application
+- Research database stored in the user's application data folder
+
+SCOPE LIMITATION
+This build packages the current research-input and CFA/MBA scoring application.
+Automatic birth-chart calculation is NOT enabled. The Swiss Ephemeris adapter remains
+disabled pending licensing review and validation against a trusted chart reference.
+The installer is unsigned; Windows SmartScreen may show a publisher warning until a
+code-signing certificate is applied.
